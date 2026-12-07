@@ -251,7 +251,7 @@ def create_moon_environment(materials):
     ], start=1):
         create_crater(x, y, radius, materials["ground"], index)
     random.seed(SEED)
-    for index in range(105):
+    for index in range(70):
         x = random.uniform(-25, 25)
         y = random.uniform(-15, 32)
         if abs(x) < 3.2 and 3 < y < 11:
@@ -389,7 +389,7 @@ def create_earth_and_stars(materials):
 
     random.seed(SEED + 1)
     star_material = materials["star"]
-    for index in range(160):
+    for index in range(90):
         x = random.uniform(-65, 65)
         y = random.uniform(28, 75)
         z = random.uniform(4, 48)
@@ -454,9 +454,9 @@ def configure_scene():
 
     if hasattr(scene, "eevee"):
         if hasattr(scene.eevee, "taa_render_samples"):
-            scene.eevee.taa_render_samples = 32
+            scene.eevee.taa_render_samples = 8
         if hasattr(scene.eevee, "taa_samples"):
-            scene.eevee.taa_samples = 32
+            scene.eevee.taa_samples = 8
 
     scene.world.color = (0.001, 0.002, 0.006)
     scene.world.use_nodes = True
