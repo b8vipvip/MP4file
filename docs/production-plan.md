@@ -16,7 +16,7 @@ Create a five-second, cinematic, photorealistic science-fiction short showing a 
 
 - Runtime: 5.0 seconds
 - Frame rate: 24 FPS (120 frames)
-- Resolution: 1920 × 1080
+- Resolution: 1280 × 720
 - Aspect ratio: 16:9
 - Video codec: H.264, yuv420p, MP4 container
 - Audio: original, synthesized low-key lunar ambience; no third-party music or samples
