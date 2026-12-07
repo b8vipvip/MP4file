@@ -86,7 +86,6 @@ def add_cube(name, location, scale, material, bevel=0.0, parent=None):
         modifier = obj.modifiers.new("Soft machined edges", "BEVEL")
         modifier.width = bevel
         modifier.segments = 3
-        obj.modifiers.new("Weighted corner normals", "WEIGHTED_NORMAL")
     if material:
         obj.data.materials.append(material)
     if parent:
@@ -275,7 +274,6 @@ def create_habitat(materials):
     add_cylinder("Habitat foundation", (0, 7, 0.02), 2.45, 0.48, materials["white"], vertices=64)
     add_cylinder("Foundation lower shadow ring", (0, 7, -0.24), 2.52, 0.12, materials["metal"], vertices=64)
     dome = add_uv_sphere("Main transparent habitat dome", (0, 7, 1.15), (2.18, 2.18, 1.72), materials["glass"], 64, 40)
-    dome.modifiers.new("Dome smooth normals", "WEIGHTED_NORMAL")
 
     frame_material = materials["metal"]
     for z in (0.72, 1.12, 1.52, 1.88):
@@ -435,7 +433,10 @@ def create_camera(name, lens, frames):
 
 def configure_scene():
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 0, 0) else "BLENDER_EEVEE"
+    try:
+        scene.render.engine = "BLENDER_EEVEE_NEXT"
+    except TypeError:
+        scene.render.engine = "BLENDER_EEVEE"
     scene.render.resolution_x = WIDTH
     scene.render.resolution_y = HEIGHT
     scene.render.resolution_percentage = 100
