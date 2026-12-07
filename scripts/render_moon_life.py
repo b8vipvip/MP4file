@@ -381,7 +381,7 @@ def create_astronaut(materials):
 
 
 def create_earth_and_stars(materials):
-    earth = add_uv_sphere("Earth in the lunar sky", (-6.6, 18.0, 10.4), (2.15, 2.15, 2.15), materials["earth"], segments=64, rings=40)
+    earth = add_uv_sphere("Earth in the lunar sky", (-5.67, 0.25, 12.98), (2.6, 2.6, 2.6), materials["earth"], segments=64, rings=40)
     earth.rotation_euler = (math.radians(18), math.radians(-12), math.radians(28))
     earth.keyframe_insert(data_path="rotation_euler", frame=1)
     earth.rotation_euler[2] += math.radians(2.0)
@@ -515,9 +515,9 @@ def build():
     add_light("Habitat interior glow", "AREA", (0, 7, 2.4), 180, (0.24, 0.58, 1.0), target=(0, 5, 0), size=3.0)
 
     scene = configure_scene()
-    wide = create_camera("Camera 01 | Lunar establishing shot", 48, [
-        (1, (15.5, -26.0, 13.0), (0.0, 7.0, 1.3)),
-        (36, (13.8, -23.5, 11.7), (0.0, 7.0, 1.25)),
+    wide = create_camera("Camera 01 | Lunar establishing shot", 32, [
+        (1, (15.5, -26.0, 13.0), (0.0, 7.0, 5.0)),
+        (36, (13.8, -23.5, 12.0), (0.0, 7.0, 5.0)),
     ])
     medium = create_camera("Camera 02 | Habitat approach", 52, [
         (37, (10.0, -17.0, 7.5), (0.0, 7.0, 1.25)),
