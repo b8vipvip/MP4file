@@ -114,7 +114,7 @@ def add_between(name, start, end, radius, material, parent=None, vertices=20):
     return obj
 
 
-def add_torus(name, location, major_radius, minor_radius, material, rotation=(0, 0, 0)):
+def add_torus(name, location, major_radius, minor_radius, material, rotation=(0, 0, 0), parent=None):
     bpy.ops.mesh.primitive_torus_add(
         major_segments=64,
         minor_segments=12,
@@ -127,6 +127,8 @@ def add_torus(name, location, major_radius, minor_radius, material, rotation=(0,
     obj.name = name
     if material:
         obj.data.materials.append(material)
+    if parent:
+        obj.parent = parent
     return obj
 
 
@@ -337,7 +339,7 @@ def create_astronaut(materials):
 
     add_uv_sphere("Astronaut helmet", (0, -0.035, 2.12), (0.43, 0.39, 0.43), materials["white"], parent=root)
     add_uv_sphere("Gold helmet visor", (0, -0.365, 2.13), (0.305, 0.075, 0.265), materials["visor"], parent=root)
-    add_torus("Helmet neck seal", (0, -0.015, 1.78), 0.31, 0.055, joint)
+    add_torus("Helmet neck seal", (0, -0.015, 1.78), 0.31, 0.055, joint, parent=root)
 
     # Chest control panel and suit details.
     add_cube("Chest control unit", (0, -0.302, 1.43), (0.32, 0.055, 0.28), materials["metal"], bevel=0.045, parent=root)
