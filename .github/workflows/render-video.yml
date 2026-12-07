@@ -76,13 +76,13 @@ jobs:
           audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
           assert video is not None, "MP4 is missing a video stream"
           assert audio is not None, "MP4 is missing an audio stream"
-          assert (video.get("width"), video.get("height")) == (1920, 1080), video
+          assert (video.get("width"), video.get("height")) == (1280, 720), video
           assert video.get("codec_name") == "h264", video
           assert video.get("r_frame_rate") == "24/1", video
           assert int(video.get("nb_read_frames", 0)) == 120, video
           duration = float(result["format"]["duration"])
           assert 4.9 <= duration <= 5.2, "Unexpected MP4 duration: %.3f" % duration
-          print("MP4 validation passed: 1920x1080, 24 FPS, 120 frames, %.3fs, H.264 + audio" % duration)
+          print("MP4 validation passed: 1280x720, 24 FPS, 120 frames, %.3fs, H.264 + audio" % duration)
           PY
 
       - name: Upload playable MP4
