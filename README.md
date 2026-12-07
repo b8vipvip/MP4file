@@ -13,7 +13,7 @@ A reproducible, code-first 5-second cinematic short about humans living on the M
 
 - Duration: 5 seconds
 - Frame rate: 24 FPS
-- Resolution: 1920 × 1080
+- Resolution: 1280 × 720
 - Video: H.264, yuv420p
 - Audio: original synthesized ambient sound, AAC
 - Output: \`output/moon_life_5s.mp4\`
